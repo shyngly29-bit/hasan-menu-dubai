@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Фирменная палитра Hasan Family Cafe: красный, золото, тёмный фон, кремовые карточки */
+@theme {
+  /* Dubai edition — obsidian & brushed brass */
+  --color-brand: #c4a66a;
+  --color-brand-dark: #a88b50;
+  --color-gold: #d9c08a;
+  --color-ink: #f4efe5;
+  --color-night: #0b0c0b;
+  --color-cream: #111311;
+  --color-card: #1b1e1a;
+  --color-raised: #2a2e28;
+  --color-muted: #b8b5aa;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --shadow-soft: 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 24px 50px -20px rgb(0 0 0 / 0.8);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 76px;
+}
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+img { user-select: none; -webkit-user-drag: none; }
+button { cursor: pointer; }
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+  letter-spacing: 0.005em !important;
+}
+::selection { background: rgb(196 166 106 / 0.35); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.pt-safe { padding-top: env(safe-area-inset-top); }
+
+.hero-bg {
+  background:
+    radial-gradient(120% 70% at 50% 115%, color-mix(in srgb, var(--accent, #c4a66a) 28%, transparent) 0%, transparent 62%),
+    radial-gradient(60% 45% at 85% 0%, rgb(196 166 106 / 0.14), transparent 70%),
+    var(--color-night);
+}
+
+.hero-wrap .hero-bg { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
