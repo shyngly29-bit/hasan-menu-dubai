@@ -8,3 +8,7 @@
 
 `npm install && npm run build` → `dist/`.
 
+
+## Публикация
+Живой сайт: https://shyngly29-bit.github.io/hasan-menu-dubai/ (GitHub Pages из ветки `gh-pages`; Actions-деплой падал с ошибкой артефакта, поэтому убран).
+Обновить: `npm run build`, затем залить содержимое `dist/` в ветку `gh-pages` (с файлом `.nojekyll`).
